@@ -1,0 +1,41 @@
+{
+  "name": "wingy-birthday-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite --port 3000",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typescript-check": "tsc --noEmit --pretty",
+    "format": "prettier --write \"src/**/*.{json,js,jsx,ts,tsx,css,scss}\"",
+    "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint src --ext .ts,.tsx,.js,.jsx --fix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.9.0",
+    "@types/react": "~19.1.0",
+    "@types/react-dom": "~19.1.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "eslint": "~9.27.0",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.17",
+    "@tailwindcss/typography": "0.5.10",
+    "tailwindcss-animate": "^1.0.7",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "typescript": "^5.8.3",
+    "vite": "^5.4.1"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.1.0",
+    "@tanstack/react-query": "^5.24.0",
+    "@tanstack/react-router": "~1.131.8",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "0.511.0",
+    "react": "~19.1.0",
+    "react-dom": "~19.1.0",
+    "tailwind-merge": "^2.5.2"
+  }
+}

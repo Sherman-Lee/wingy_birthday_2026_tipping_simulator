@@ -28,55 +28,36 @@ This project consists of:
 
 2. **Install dependencies**:
 
-   From the project root, install all dependencies using pnpm:
+   Navigate to the frontend directory and install dependencies:
    ```bash
+   cd frontend
    pnpm install
    ```
-
-   Or navigate to the specific directory:
-   ```bash
-   cd build-template
-   pnpm install
-   ```
-
-## Configuration
-
-### Internet Computer (Optional)
-
-If you plan to use Internet Computer features:
-
-1. Make sure `dfx` is installed and running:
-   ```bash
-   dfx start
-   ```
-
-2. Create and configure canisters:
-   ```bash
-   dfx canister create backend
-   dfx generate backend
-   ```
-
-3. Update the `build-template/src/frontend/env.json` file with your canister IDs after deployment:
-   ```json
-   {
-     "backend_host": "http://127.0.0.1:4943",
-     "backend_canister_id": "<your-canister-id>",
-     "project_id": "<your-project-id>",
-     "ii_derivation_origin": "<your-origin>"
-   }
-   ```
-
-### Environment Variables
-
-The application supports the following environment variables (set via `.env` file or environment):
-
-- `DFX_NETWORK`: Set to `local` for local development, or leave unset for mainnet
-- `II_URL`: Internet Identity URL (defaults based on network)
-- `STORAGE_GATEWAY_URL`: Storage gateway URL (defaults to `https://blob.caffeine.ai`)
 
 ## Starting the Development Server
 
-### Option 1: Using the Build Template (Recommended for IC Integration)
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+
+2. Install dependencies (if not already done):
+   ```bash
+   pnpm install
+   ```
+
+3. Start the development server:
+   ```bash
+   pnpm start
+   ```
+
+The application will be available at `http://localhost:3000`.
+
+**Note:** The root `frontend/` directory is a standalone setup that doesn't require Internet Computer dependencies. This is the recommended way to start developing the application.
+
+### Option 2: Using the Build Template (For IC Integration)
+
+If you need Internet Computer integration features:
 
 Navigate to the build-template directory:
 ```bash
@@ -90,7 +71,7 @@ pnpm start
 
 This will start the Vite development server on port 3000. Open your browser to `http://localhost:3000`.
 
-### Option 2: Using the Setup Script (Full IC Setup)
+### Option 3: Using the Setup Script (Full IC Setup)
 
 For a complete setup with Internet Computer integration:
 ```bash
@@ -109,66 +90,41 @@ Then start the server:
 pnpm start
 ```
 
-### Option 3: Manual Frontend Start
-
-If you prefer to work directly with the frontend:
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd build-template/src/frontend
-   ```
-
-2. Install dependencies (if not already done):
-   ```bash
-   pnpm install
-   ```
-
-3. Start the development server:
-   ```bash
-   pnpm start
-   ```
-
-The application will be available at `http://localhost:3000`.
-
 ## Development Commands
 
 ### Build Commands
 
 - **Build for production**:
   ```bash
-  cd build-template
+  cd frontend
   pnpm build
-  ```
-
-- **Build without backend bindings**:
-  ```bash
-  cd build-template/src/frontend
-  pnpm build:skip-bindings
   ```
 
 ### Code Quality
 
+All code quality commands work from the `frontend/` directory:
+
 - **Type checking**:
   ```bash
-  cd build-template/src/frontend
+  cd frontend
   pnpm typescript-check
   ```
 
 - **Linting**:
   ```bash
-  cd build-template/src/frontend
+  cd frontend
   pnpm lint
   ```
 
 - **Fix linting issues**:
   ```bash
-  cd build-template/src/frontend
+  cd frontend
   pnpm lint:fix
   ```
 
 - **Format code**:
   ```bash
-  cd build-template/src/frontend
+  cd frontend
   pnpm format
   ```
 
@@ -186,9 +142,8 @@ The application will be available at `http://localhost:3000`.
 - **Build Tool**: Vite 5
 - **Routing**: TanStack Router
 - **Styling**: Tailwind CSS
-- **State Management**: Zustand, React Context
+- **State Management**: React Context
 - **HTTP Client**: TanStack Query
-- **Backend** (optional): Motoko on Internet Computer
 - **Package Manager**: pnpm
 
 ## Troubleshooting
@@ -197,26 +152,24 @@ The application will be available at `http://localhost:3000`.
 
 If port 3000 is already in use, you can specify a different port:
 ```bash
-cd build-template/src/frontend
+cd frontend
 pnpm start -- --port 3001
 ```
 
-### dfx Command Not Found
-
-If you encounter `dfx: command not found`, ensure you have the Internet Computer SDK installed:
-- Visit [dfx installation guide](https://internetcomputer.org/docs/current/developer-docs/setup/install/)
-- Or run without IC features if backend is not required
 
 ### Module Resolution Issues
 
 If you encounter module resolution errors:
 1. Clear node_modules and reinstall:
    ```bash
+   cd frontend
    rm -rf node_modules pnpm-lock.yaml
    pnpm install
    ```
 
 2. Ensure you're using the correct Node.js version (>= 16.0.0)
+
+3. If using the root `frontend/` directory, make sure you're in that directory when running commands, not in the project root
 
 ## Browser Support
 
